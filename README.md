@@ -11,7 +11,7 @@ Katcha library implementation in Golang to verify captcha.
 ### Installation
 
 ```
-go get -u katcha.eu/plugins/katcha-go
+go get -u github.com/KatchaLabs/katcha-go
 ```
 
 ### Usage
@@ -43,7 +43,7 @@ package main
 import (
 	"net/http"
 
-	"katcha.eu/plugins/katcha-go"
+	"github.com/KatchaLabs/katcha-go"
 )
 
 var website *katcha.Website

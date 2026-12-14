@@ -2,8 +2,8 @@ package main
 
 import (
 	"fmt"
+	"github.com/KatchaLabs/katcha-go"
 	"html/template"
-	"katcha.eu/plugins/katcha-go"
 	"log"
 	"net/http"
 	"os"

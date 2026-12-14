@@ -1,3 +1,3 @@
-module katcha.eu/plugins/katcha-go
+module github.com/KatchaLabs/katcha-go
 
 go 1.17

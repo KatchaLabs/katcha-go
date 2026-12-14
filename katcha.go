@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"strings"
 	"time"
 )
 
@@ -65,7 +66,7 @@ func (w *Website) Verify(response string) (VerifyResp, error) {
 	if err != nil || endpoint.Scheme != "https" || endpoint.Hostname() == "" || endpoint.User != nil {
 		return VerifyResp{}, fmt.Errorf("configure KATCHA_VERIFY_URL with a full HTTPS verification URL")
 	}
-	if response == "" || w.SiteKey == "" || w.SecretKey == "" {
+	if strings.TrimSpace(response) == "" || strings.TrimSpace(w.SiteKey) == "" || strings.TrimSpace(w.SecretKey) == "" {
 		return VerifyResp{}, fmt.Errorf("challenge token and credentials are required")
 	}
 	data := &verifyReq{
@@ -74,8 +75,10 @@ func (w *Website) Verify(response string) (VerifyResp, error) {
 		Response:  response,
 	}
 	var resp VerifyResp
-	err = w.sendRequest(http.MethodPost, w.verifyUrl, data, &resp)
-	return resp, err
+	if err := w.sendRequest(http.MethodPost, w.verifyUrl, data, &resp); err != nil {
+		return VerifyResp{}, err
+	}
+	return resp, nil
 }
 
 // sendRequest sends http request to 'url' and fill 'resp' by response body
